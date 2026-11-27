@@ -1,0 +1,986 @@
+
+:host {
+  display: block;
+  width: 100%;
+  font-family: Tahoma, Arial, sans-serif;
+  color: #000;
+}
+
+.vsiaf-window {
+  width: min(920px, calc(100% - 24px));
+  min-height: 570px;
+  margin: 14px auto 28px;
+  padding: 0;
+  box-sizing: border-box;
+
+  background: #d4d0c8;
+  border: 2px solid #819bb3;
+  box-shadow: 2px 3px 9px rgba(0, 0, 0, 0.40);
+
+  font-family: Tahoma, Arial, sans-serif;
+  font-size: 12px;
+  color: #000;
+}
+
+/* =========================================
+   1. BARRA SUPERIOR GRIS: OFICINA
+========================================= */
+
+.window-top-label {
+  height: 27px;
+  box-sizing: border-box;
+  padding: 4px 8px;
+
+  background: #b6cce0;
+  color: #182d40;
+
+  border-bottom: 1px solid #829db7;
+
+  font-family: Tahoma, Arial, sans-serif;
+  font-size: 12px;
+}
+
+/* =========================================
+   2. ENCABEZADO AZUL
+========================================= */
+
+.office-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  height: 55px;
+  box-sizing: border-box;
+  padding: 5px 9px;
+
+  background: linear-gradient(
+    to bottom,
+    #6196bf 0%,
+    #3979a7 48%,
+    #073b63 100%
+  );
+
+  border-bottom: 1px solid #345c7e;
+  color: #fff;
+}
+
+.header-unit {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  font-size: 12px;
+  color: #fff;
+
+  strong {
+    font-weight: bold;
+  }
+
+  span {
+    font-size: 12px;
+  }
+}
+
+.header-title {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+
+  font-size: 19px;
+  font-weight: bold;
+  letter-spacing: 0.4px;
+  color: #fff;
+
+  white-space: nowrap;
+}
+
+/* =========================================
+   3. PANEL DE OFICINA
+========================================= */
+
+.oficina-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 86px;
+  gap: 14px;
+
+  min-height: 125px;
+  padding: 10px 18px 9px 24px;
+
+  box-sizing: border-box;
+
+  background: #d4d0c8;
+  border-bottom: 1px solid #8d8d8d;
+}
+
+.form-left {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  min-width: 0;
+}
+
+.form-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+
+  label {
+    width: 88px;
+    min-width: 88px;
+
+    font-size: 13px;
+    font-weight: bold;
+    color: #073c69;
+  }
+}
+
+.observ-row {
+  align-items: flex-start;
+}
+
+.vsiaf-input {
+  width: 100%;
+  min-width: 0;
+  height: 25px;
+
+  padding: 2px 5px;
+  box-sizing: border-box;
+
+  background: #fff;
+  color: #000;
+
+  border: 1px solid #8a8a8a;
+  border-top: 2px solid #858585;
+  border-left: 2px solid #858585;
+
+  border-radius: 0;
+
+  font-family: Tahoma, Arial, sans-serif;
+  font-size: 12px;
+
+  &:focus {
+    outline: 1px solid #174e83;
+    outline-offset: -2px;
+  }
+
+  &[readonly],
+  &:disabled {
+    background: #ffffe1;
+    color: #111;
+    opacity: 1;
+  }
+}
+
+.input-num-oficina {
+  width: 50px;
+  min-width: 50px;
+  text-align: right;
+}
+
+.select-nombre-oficina {
+  flex: 1;
+  background-color: #ffffe1;
+}
+
+.estado-box {
+  width: 78px;
+  min-width: 78px;
+  text-align: center;
+  background: #ffffe1;
+}
+
+.observ-box {
+  flex: 1;
+  height: 50px;
+  min-height: 50px;
+  resize: none;
+
+  padding: 5px;
+  background: #ffffe1;
+}
+
+/* =========================================
+   4. BOTONES VERTICALES DE OFICINA
+========================================= */
+
+.form-right-buttons {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 3px;
+
+  width: 86px;
+}
+
+.vsiaf-btn-stacked,
+.vsiaf-btn-bottom {
+  box-sizing: border-box;
+  cursor: pointer;
+
+  font-family: Tahoma, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: normal;
+
+  border: 1px solid #22557d;
+  border-radius: 3px;
+
+  text-align: center;
+
+  &:hover:not(:disabled) {
+    border-color: #074d87;
+    box-shadow: inset 0 0 0 1px #fff;
+  }
+
+  &:active:not(:disabled) {
+    filter: brightness(0.90);
+  }
+
+  &:disabled {
+    color: #858585;
+    background: #d4d0c8;
+    border-color: #aaa;
+    cursor: default;
+    box-shadow: none;
+    opacity: 0.9;
+  }
+}
+
+.vsiaf-btn-stacked {
+  width: 100%;
+  height: 24px;
+
+  color: #102c42;
+
+  background: linear-gradient(
+    to bottom,
+    #fff 0%,
+    #dceafa 35%,
+    #8cb5dc 75%,
+    #d7e5f4 100%
+  );
+}
+
+/* =========================================
+   5. FORMULARIO NUEVO / MODIFICAR
+========================================= */
+
+.responsable-form-panel {
+  margin: 8px 10px 6px;
+  padding: 8px;
+
+  background: #d4d0c8;
+  border: 1px solid #858585;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.10);
+}
+
+.responsable-form-title {
+  margin-bottom: 9px;
+  padding-bottom: 5px;
+
+  border-bottom: 1px solid #8b8b8b;
+
+  font-size: 12px;
+  font-weight: bold;
+  color: #073d6e;
+}
+
+.responsable-form-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 0.9fr 1fr;
+  gap: 8px 10px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+
+  label {
+    font-size: 11px;
+    font-weight: bold;
+    color: #111;
+  }
+}
+
+.field-nombre {
+  grid-column: span 3;
+}
+
+.field-observacion {
+  grid-column: span 2;
+}
+
+.uppercase {
+  text-transform: uppercase;
+}
+
+/* =========================================
+   6. TABLA DE RESPONSABLES
+========================================= */
+
+.grid-wrapper {
+  height: 278px;
+  max-height: 278px;
+
+  margin: 8px 18px 8px 22px;
+
+  overflow: auto;
+
+  background: #ffffe1;
+
+  border-top: 2px solid #888;
+  border-left: 2px solid #888;
+  border-bottom: 1px solid #fff;
+  border-right: 1px solid #fff;
+}
+
+.vsiaf-grid {
+  width: 100%;
+  min-width: 760px;
+
+  border-collapse: collapse;
+  table-layout: fixed;
+
+  background: #ffffe1;
+
+  thead {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+  }
+
+  th {
+    height: 24px;
+    padding: 2px 4px;
+    box-sizing: border-box;
+
+    background: #e6e6e6;
+    color: #000;
+
+    border: 1px solid #8c8c8c;
+
+    font-family: Arial, Tahoma, sans-serif;
+    font-weight: bold;
+    font-size: 13px;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  td {
+    height: 23px;
+    padding: 2px 4px;
+    box-sizing: border-box;
+
+    background: #ffffe1;
+    color: #000;
+
+    border: 1px solid #13558a;
+
+    font-family: Tahoma, Arial, sans-serif;
+    font-size: 12px;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  tbody tr {
+    cursor: default;
+
+    &:hover:not(.selected) td {
+      background: #f5f5cb;
+    }
+  }
+
+  tbody tr.selected td {
+    background: #dcecff;
+    color: #000;
+  }
+
+  tbody tr.selected .col-cod {
+    background: #007eb6;
+    color: #fff;
+  }
+}
+
+/* Anchos de las columnas */
+
+.vsiaf-grid th:nth-child(1),
+.vsiaf-grid td:nth-child(1) {
+  width: 20px;
+}
+
+.col-cod {
+  width: 45px;
+  text-align: center;
+}
+
+.col-ci-head,
+.col-ci {
+  width: 100px;
+  text-align: center;
+}
+
+.vsiaf-grid th:nth-child(3),
+.vsiaf-grid td:nth-child(3) {
+  width: 32%;
+}
+
+.vsiaf-grid th:nth-child(4),
+.vsiaf-grid td:nth-child(4) {
+  width: 27%;
+}
+
+.col-exp {
+  width: 76px;
+  text-align: center;
+}
+
+.col-est {
+  width: 85px;
+  text-align: center;
+}
+
+.col-sel {
+  width: 20px;
+  text-align: center;
+  padding: 0 !important;
+  background: #deded4 !important;
+}
+
+.arrow-indicator {
+  color: #073d6d;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* =========================================
+   7. MENSAJES GENERALES
+========================================= */
+
+.alert {
+  margin: 5px 20px;
+  padding: 5px 8px;
+
+  background: #ffffcc;
+  border: 1px solid #8b8b8b;
+
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.text-success {
+  color: #006400;
+}
+
+.text-danger {
+  color: #a80000;
+}
+
+/* =========================================
+   8. BARRA INFERIOR
+========================================= */
+
+.toolbar-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  min-height: 61px;
+  padding: 8px 24px;
+
+  box-sizing: border-box;
+
+  background: #d4d0c8;
+  border-top: 1px solid #aaa;
+}
+
+.btn-group-bottom {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+
+  margin-left: auto;
+}
+
+.vsiaf-btn-bottom {
+  min-width: 72px;
+  height: 27px;
+
+  padding: 3px 8px;
+
+  color: #fff;
+
+  background: linear-gradient(
+    to bottom,
+    #8dc6d6 0%,
+    #176a87 38%,
+    #064057 80%,
+    #102d43 100%
+  );
+
+  border: 1px solid #7599a9;
+
+  text-shadow: 0 1px 1px #000;
+
+  &:disabled {
+    color: #858585;
+    background: linear-gradient(
+      to bottom,
+      #deded9,
+      #c8c8c2
+    );
+
+    border-color: #aaa;
+    text-shadow: none;
+  }
+}
+
+.btn-salir {
+  min-width: 84px;
+  margin-left: 12px;
+}
+
+/* =========================================
+   9. VENTANA EMERGENTE DE VALIDACIONES
+========================================= */
+
+.dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 16px;
+  box-sizing: border-box;
+
+  background: rgba(0, 0, 0, 0.30);
+}
+
+.vsiaf-dialog {
+  width: min(390px, 100%);
+
+  background: #d4d0c8;
+
+  border: 2px solid #7f9db9;
+  box-shadow: 3px 4px 13px rgba(0, 0, 0, 0.40);
+
+  font-family: Tahoma, Arial, sans-serif;
+}
+
+.dialog-titlebar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  height: 25px;
+  padding: 0 7px;
+
+  background: linear-gradient(
+    to right,
+    #0a246a,
+    #3a78ac
+  );
+
+  color: #fff;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.dialog-close {
+  font-size: 19px;
+  font-weight: normal;
+}
+
+.dialog-content {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  min-height: 85px;
+  padding: 14px 18px;
+
+  background: #eeeae0;
+}
+
+.dialog-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 33px;
+  min-width: 33px;
+  height: 33px;
+
+  background: #f5c84b;
+  color: #493300;
+
+  border: 1px solid #97752c;
+  border-radius: 50%;
+
+  font-family: Arial, sans-serif;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.dialog-message {
+  color: #111;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+
+  padding: 8px 12px;
+
+  background: #d4d0c8;
+}
+
+.dialog-accept {
+  min-width: 85px;
+}
+
+/* =========================================
+   10. RESPONSIVE
+========================================= */
+
+@media (max-width: 700px) {
+  .vsiaf-window {
+    width: calc(100% - 12px);
+    margin: 6px auto;
+  }
+
+  .office-header {
+    height: 60px;
+  }
+
+  .header-title {
+    font-size: 15px;
+    left: auto;
+    right: 10px;
+    transform: translateY(-50%);
+  }
+
+  .oficina-panel {
+    grid-template-columns: 1fr;
+    padding: 10px;
+  }
+
+  .form-right-buttons {
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .form-right-buttons button {
+    flex: 1;
+    min-width: 70px;
+  }
+
+  .form-row {
+    flex-wrap: wrap;
+  }
+
+  .form-row label {
+    width: 100%;
+  }
+
+  .responsable-form-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .field-nombre,
+  .field-observacion {
+    grid-column: span 2;
+  }
+
+  .toolbar-bottom {
+    flex-wrap: wrap;
+    padding: 8px;
+  }
+
+  .btn-group-bottom {
+    margin-left: 0;
+  }
+
+  .vsiaf-btn-bottom {
+    flex: 1;
+  }
+
+  .btn-salir {
+    margin-left: 0;
+  }
+}
+/* =========================================
+   AJUSTES PARA QUE SE VEA IGUAL AL VSIAF
+========================================= */
+
+.vsiaf-window {
+  display: flex;
+  flex-direction: column;
+  width: min(760px, calc(100% - 24px));
+  height: calc(100dvh - 235px);
+  min-height: 440px;
+  max-height: 600px;
+  margin: 8px auto;
+  background: #fff;
+  border: 1px solid #7f9db9;
+  overflow: hidden;
+}
+
+.window-top-label {
+  flex: 0 0 auto;
+  height: 22px;
+  padding: 3px 6px;
+  background: linear-gradient(to bottom, #cfe0f1, #b3cde6);
+  border-bottom: 1px solid #7f9db9;
+}
+
+.office-header {
+  flex: 0 0 auto;
+  height: 50px;
+}
+
+.oficina-panel {
+  flex: 0 0 auto;
+  min-height: 100px;
+  padding: 8px 12px 6px 12px;
+  background: #fff;
+  border-bottom: none;
+}
+
+.responsable-form-panel {
+  flex: 0 0 auto;
+}
+
+.grid-wrapper {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;
+  max-height: none;
+  margin: 4px 12px;
+  background: #fff;
+  border: 1px solid #13558a;
+}
+
+/* quitar la columna de la flechita */
+.col-sel {
+  display: none;
+}
+
+.vsiaf-grid {
+  min-width: 600px;
+}
+
+.vsiaf-grid th {
+  background: #fff;
+  border: 1px solid #13558a;
+}
+
+.vsiaf-grid td {
+  text-align: left;
+}
+
+.vsiaf-grid td.col-exp {
+  font-size: 11px;
+}
+
+/* barra de botones de abajo, dentro de un cuadro azul */
+.toolbar-bottom {
+  flex: 0 0 auto;
+  min-height: 0;
+  margin: 6px 12px 10px;
+  padding: 6px 8px;
+  background: #fff;
+  border: 1px solid #1a4f8b;
+}
+
+.btn-group-bottom {
+  flex-wrap: nowrap;
+  gap: 3px;
+  margin-left: auto;
+  padding-right: 10px;
+  border-right: 1px solid #1a4f8b;
+}
+
+.vsiaf-btn-bottom {
+  min-width: 62px;
+  height: 24px;
+  padding: 2px 6px;
+  color: #fff;
+  background: linear-gradient(to bottom, #2b6f8f 0%, #0d4a6b 45%, #062c44 100%);
+  border: 1px solid #0a3550;
+  border-radius: 2px;
+}
+
+.btn-salir {
+  min-width: 72px;
+}
+
+/* =========================================
+   CELDAS EDITABLES DENTRO DE LA TABLA
+========================================= */
+
+tr.editing-row td {
+  padding: 0;
+  background: #dcecff;
+}
+
+.cell-input {
+  display: block;
+  width: 100%;
+  height: 22px;
+  box-sizing: border-box;
+  padding: 2px 4px;
+  margin: 0;
+
+  background: transparent;
+  color: #000;
+  border: none;
+  border-radius: 0;
+
+  font-family: Tahoma, Arial, sans-serif;
+  font-size: 12px;
+
+  &:focus {
+    outline: none;
+    background: #0a7bc0;
+    color: #fff;
+  }
+}
+
+select.cell-input {
+  font-size: 11px;
+  padding: 2px 0;
+}
+
+/* =========================================
+   VENTANITA DE AVISOS (ESTILO VSIAF)
+========================================= */
+
+.dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.vsiaf-dialog {
+  width: 310px;
+  padding: 0;
+  overflow: hidden;
+
+  background: #fff;
+  border: 1px solid #8a8a8a;
+  border-radius: 8px;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
+
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+}
+
+.dialog-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 14px;
+
+  background: #fff;
+  color: #000;
+  font-size: 12px;
+}
+
+.dialog-close {
+  cursor: pointer;
+  font-size: 13px;
+  padding: 0 2px;
+}
+
+.dialog-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 20px 26px;
+
+  background: #fff;
+  color: #000;
+  font-size: 12px;
+}
+
+.dialog-icon {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+
+  background: #e2502a;
+  color: #fff;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: 12px 14px;
+
+  background: #f0f0f0;
+}
+
+.dialog-accept {
+  min-width: 90px;
+  height: 26px;
+
+  background: #fff;
+  color: #000;
+  border: 1px solid #0067c0;
+  border-radius: 4px;
+
+  font-size: 12px;
+}
+
+/* =========================================
+   BOTONES AZULES DE OFICINA (COMO EL VSIAF)
+========================================= */
+
+.vsiaf-btn-stacked {
+  height: 24px;
+  border-radius: 3px;
+}
+
+.vsiaf-btn-stacked:not(:disabled) {
+  color: #0a2a52;
+  background: linear-gradient(
+    to bottom,
+    #ffffff 0%,
+    #cfe3fb 40%,
+    #5f9be0 100%
+  );
+  border: 1px solid #1f5fb8;
+}
+
+.vsiaf-btn-stacked:disabled {
+  color: #dcdcdc;
+  background: #8c8c8c;
+  border: 1px solid #7a7a7a;
+}

@@ -1,0 +1,390 @@
+
+<div class="vsiaf-window">
+
+  <!-- BARRA SUPERIOR GRIS -->
+  <div class="window-top-label">
+    OFICINA
+  </div>
+
+  <!-- ENCABEZADO AZUL ORIGINAL -->
+  <div class="office-header">
+
+    <div class="header-unit">
+      <strong>UNIDAD: {{ unidadCodigo }}</strong>
+      <span>{{ unidadDescripcion }}</span>
+    </div>
+
+    <div class="header-title">
+      OFICINA
+    </div>
+
+  </div>
+
+  <!-- DATOS DE LA OFICINA -->
+  <section class="oficina-panel">
+
+    <div class="form-left">
+
+      <div class="form-row">
+
+        <label for="selectOficina">Oficina</label>
+
+        <input
+          type="text"
+          class="vsiaf-input input-num-oficina"
+          [value]="oficinaActual() ? getOficinaCodigo(oficinaActual()) : ''"
+          readonly
+        />
+
+        <select
+          id="selectOficina"
+          class="vsiaf-input select-nombre-oficina"
+          [ngModel]="selectedCodOfic()"
+          (ngModelChange)="cambiarOficina($event)"
+          [disabled]="modo() !== 'ver'"
+        >
+          @for (o of oficinas(); track getOficinaCodigo(o)) {
+            <option [ngValue]="getOficinaCodigo(o)">
+              {{ getOficinaNombre(o) }}
+            </option>
+          }
+        </select>
+
+        <input
+          type="text"
+          class="vsiaf-input estado-box"
+          [value]="oficinaActual() ? getOficinaEstado(oficinaActual()) : ''"
+          readonly
+        />
+
+      </div>
+
+      <div class="form-row observ-row">
+
+        <label for="observOficina">Observación</label>
+
+        <textarea
+          id="observOficina"
+          class="vsiaf-input observ-box"
+          [value]="oficinaActual() ? getOficinaObserv(oficinaActual()) : ''"
+          readonly
+        ></textarea>
+
+      </div>
+
+    </div>
+
+    <!-- BOTONES DE OFICINA -->
+        <div class="form-right-buttons">
+
+      <button
+        type="button"
+        class="vsiaf-btn-stacked"
+        [disabled]="modo() !== 'ver'"
+      >
+        Nuevo
+      </button>
+
+      <button
+        type="button"
+        class="vsiaf-btn-stacked"
+        [disabled]="modo() !== 'ver'"
+      >
+        Modificar
+      </button>
+
+      <button
+        type="button"
+        class="vsiaf-btn-stacked"
+        [disabled]="modo() !== 'ver' || (oficinaActual() && getOficinaEstado(oficinaActual()) === 'ACTIVO')"
+      >
+        Activar
+      </button>
+
+      <button
+        type="button"
+        class="vsiaf-btn-stacked"
+        [disabled]="modo() !== 'ver' || !oficinaActual() || getOficinaEstado(oficinaActual()) !== 'ACTIVO'"
+      >
+        Inactivar
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- MENSAJES GENERALES -->
+  @if (mensajeOk()) {
+    <div class="alert text-success">
+      {{ mensajeOk() }}
+    </div>
+  }
+
+  @if (mensajeError()) {
+    <div class="alert text-danger">
+      {{ mensajeError() }}
+    </div>
+  }
+
+
+  <!-- TABLA DE RESPONSABLES -->
+  <section class="grid-wrapper">
+
+    <table class="vsiaf-grid">
+
+      <thead>
+        <tr>
+          <th class="col-sel"></th>
+          <th class="col-cod">Cod.</th>
+          <th>Responsable</th>
+          <th>Cargo</th>
+          <th class="col-ci-head">CI</th>
+          <th class="col-exp">Expedido</th>
+          <th class="col-est">Estado</th>
+        </tr>
+      </thead>
+
+            <tbody>
+
+        @for (r of responsablesFiltrados(); track r.id ?? r.codResp) {
+
+          <tr
+            [class.selected]="selectedResp()?.id === r.id && modo() !== 'nuevo'"
+            [class.editing-row]="estaEditando(r)"
+            (click)="seleccionarFila(r)"
+          >
+            <td class="col-sel"></td>
+
+            <td class="col-cod">{{ r.codResp }}</td>
+
+            @if (estaEditando(r)) {
+
+              <td>
+                <input id="inlineNombre" type="text" maxlength="35"
+                  class="cell-input uppercase"
+                  [ngModel]="formNomResp()"
+                  (ngModelChange)="formNomResp.set($event)"
+                  (keydown)="onKeyDown($event)" />
+              </td>
+              <td>
+                <input type="text" maxlength="35"
+                  class="cell-input uppercase"
+                  [ngModel]="formCargo()"
+                  (ngModelChange)="formCargo.set($event)"
+                  (keydown)="onKeyDown($event)" />
+              </td>
+              <td>
+                <input type="text" maxlength="20"
+                  class="cell-input uppercase"
+                  [ngModel]="formCi()"
+                  (ngModelChange)="formCi.set($event)"
+                  (keydown)="onKeyDown($event)" />
+              </td>
+              <td class="col-exp">
+                <select class="cell-input"
+                  [ngModel]="formCodExp()"
+                  (ngModelChange)="formCodExp.set($event === null || $event === '' ? null : +$event)">
+                  <option [ngValue]="null"></option>
+                  @for (d of departamentos; track d.codigo) {
+                    <option [ngValue]="d.codigo">{{ d.sigla }}</option>
+                  }
+                </select>
+              </td>
+
+            } @else {
+
+              <td>{{ r.nomResp }}</td>
+              <td>{{ r.cargo }}</td>
+              <td class="col-ci">{{ r.ci }}</td>
+              <td class="col-exp">{{ getSigla(r.codExp) }}</td>
+
+            }
+
+            <td class="col-est">{{ r.apiEstado === 1 ? 'ACTIVO' : 'INACTIVO' }}</td>
+          </tr>
+
+        }
+
+        <!-- FILA NUEVA: SE ESCRIBE DIRECTO EN LA TABLA -->
+        @if (modo() === 'nuevo') {
+
+          <tr class="selected editing-row">
+            <td class="col-sel"></td>
+            <td class="col-cod">{{ siguienteCodigo() }}</td>
+            <td>
+              <input id="inlineNombre" type="text" maxlength="35"
+                class="cell-input uppercase"
+                [ngModel]="formNomResp()"
+                (ngModelChange)="formNomResp.set($event)"
+                (keydown)="onKeyDown($event)" />
+            </td>
+            <td>
+              <input type="text" maxlength="35"
+                class="cell-input uppercase"
+                [ngModel]="formCargo()"
+                (ngModelChange)="formCargo.set($event)"
+                (keydown)="onKeyDown($event)" />
+            </td>
+            <td>
+              <input type="text" maxlength="20"
+                class="cell-input uppercase"
+                [ngModel]="formCi()"
+                (ngModelChange)="formCi.set($event)"
+                (keydown)="onKeyDown($event)" />
+            </td>
+            <td class="col-exp">
+              <select class="cell-input"
+                [ngModel]="formCodExp()"
+                (ngModelChange)="formCodExp.set($event === null || $event === '' ? null : +$event)">
+                <option [ngValue]="null"></option>
+                @for (d of departamentos; track d.codigo) {
+                  <option [ngValue]="d.codigo">{{ d.sigla }}</option>
+                }
+              </select>
+            </td>
+            <td class="col-est">INACTIVO</td>
+          </tr>
+
+        }
+
+        <!-- FILAS VACÍAS -->
+        @for (blank of filasVacias(); track blank) {
+
+          <tr>
+            <td class="col-sel">&nbsp;</td>
+            <td class="col-cod">&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td class="col-ci">&nbsp;</td>
+            <td class="col-exp">&nbsp;</td>
+            <td class="col-est">&nbsp;</td>
+          </tr>
+
+        }
+
+      </tbody>
+
+    </table>
+
+  </section>
+
+  <!-- BARRA INFERIOR DE BOTONES -->
+  <footer class="toolbar-bottom">
+
+    <div class="btn-group-bottom">
+
+      <button
+        type="button"
+        class="vsiaf-btn-bottom"
+        (click)="onActivar()"
+        [disabled]="modo() !== 'ver' || !selectedResp() || selectedResp()?.apiEstado === 1 || cargando()"
+      >
+        Activar
+      </button>
+
+      <button
+        type="button"
+        class="vsiaf-btn-bottom"
+        (click)="onInactivar()"
+        [disabled]="modo() !== 'ver' || !selectedResp() || selectedResp()?.apiEstado !== 1 || cargando()"
+      >
+        Inactivar
+      </button>
+
+      <button
+        type="button"
+        class="vsiaf-btn-bottom"
+        (click)="onNuevo()"
+        [disabled]="modo() !== 'ver' || cargando()"
+      >
+        Nuevo
+      </button>
+
+      <button
+        type="button"
+        class="vsiaf-btn-bottom"
+        (click)="onModificar()"
+        [disabled]="modo() !== 'ver' || !selectedResp() || cargando()"
+      >
+        Modificar
+      </button>
+
+      <button
+        type="button"
+        class="vsiaf-btn-bottom"
+        (click)="onGuardar()"
+        [disabled]="modo() === 'ver' || cargando()"
+      >
+        Guardar
+      </button>
+
+      <button
+        type="button"
+        class="vsiaf-btn-bottom"
+        (click)="onDeshacer()"
+        [disabled]="modo() === 'ver' || cargando()"
+      >
+        Deshacer
+      </button>
+
+    </div>
+
+    <button
+      type="button"
+      class="vsiaf-btn-bottom btn-salir"
+      (click)="onSalir()"
+    >
+      Salir
+    </button>
+
+  </footer>
+
+  <!-- VENTANA EMERGENTE DE VALIDACIONES -->
+  @if (dialogoAbierto()) {
+
+    <div class="dialog-overlay">
+
+      <div
+        class="vsiaf-dialog"
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby="dialogTitle"
+      >
+
+        <div class="dialog-titlebar">
+          <span id="dialogTitle">{{ dialogoTitulo() }}</span>
+          <span class="dialog-close" (click)="cerrarDialogo()">✕</span>
+        </div>
+
+        <div class="dialog-content">
+
+          <span class="dialog-icon">
+            {{ dialogoTipo() === 'error' ? '✕' : 'i' }}
+          </span>
+
+          <span class="dialog-message">
+            {{ dialogoMensaje() }}
+          </span>
+
+        </div>
+
+        <div class="dialog-footer">
+
+          <button
+            type="button"
+            class="vsiaf-btn-bottom dialog-accept"
+            (click)="cerrarDialogo()"
+            autofocus
+          >
+            Aceptar
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  }
+
+</div>
