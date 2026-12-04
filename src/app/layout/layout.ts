@@ -45,7 +45,7 @@ export class Layout {
   }')`;
 
   protected readonly menu: MenuItem[] = [
-    { label: 'Activos Fijos', mnemonic: 0 },
+    { label: 'Activos Fijos', mnemonic: 0, route: '/activos-fijos' },
     { label: 'Grupos y Auxiliares', mnemonic: 0 },
     { label: 'Oficinas y Responsables', mnemonic: 0, route: '/oficinas-responsables' },
     { label: 'Generar Reportes', mnemonic: 8 },

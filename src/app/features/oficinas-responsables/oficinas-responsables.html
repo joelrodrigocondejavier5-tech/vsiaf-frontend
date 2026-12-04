@@ -1,5 +1,7 @@
 
-<div class="vsiaf-window">
+<div class="modal-blocker"></div>
+
+<div class="vsiaf-window" appVentanaMovible>
 
   <!-- BARRA SUPERIOR GRIS -->
   <div class="window-top-label">
@@ -300,11 +302,11 @@
         Nuevo
       </button>
 
-      <button
+            <button
         type="button"
         class="vsiaf-btn-bottom"
         (click)="onModificar()"
-        [disabled]="modo() !== 'ver' || !selectedResp() || cargando()"
+        [disabled]="modo() !== 'ver' || responsablesFiltrados().length === 0 || cargando()"
       >
         Modificar
       </button>
@@ -313,7 +315,7 @@
         type="button"
         class="vsiaf-btn-bottom"
         (click)="onGuardar()"
-        [disabled]="modo() === 'ver' || cargando()"
+        [disabled]="modo() === 'ver' || (modo() === 'modificar' && !selectedResp()) || cargando()"
       >
         Guardar
       </button>

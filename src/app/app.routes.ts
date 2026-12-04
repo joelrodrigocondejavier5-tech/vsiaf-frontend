@@ -24,6 +24,11 @@ export const routes: Routes = [
             (m) => m.OficinasResponsables
           ),
       },
+      {
+        path: 'activos-fijos',
+        loadComponent: () =>
+          import('./features/activos-fijos/activos-fijos').then((m) => m.ActivosFijos),
+      },
     ],
   },
   { path: '**', redirectTo: 'login' },

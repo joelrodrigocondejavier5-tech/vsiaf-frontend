@@ -1,4 +1,3 @@
-
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -8,10 +7,11 @@ import {
   ResponsableRequest,
   ResponsablesService,
 } from '@core/services/responsables.service';
+import { VentanaMovible } from '../../shared/directives/ventana-movible';
 
 @Component({
   selector: 'app-oficinas-responsables',
-  imports: [FormsModule],
+  imports: [FormsModule, VentanaMovible],
   templateUrl: './oficinas-responsables.html',
   styleUrl: './oficinas-responsables.scss',
 })
@@ -287,14 +287,27 @@ export class OficinasResponsables implements OnInit {
   // SELECCIONAR RESPONSABLE
   // ==========================================
 
-  seleccionarFila(resp: Responsable): void {
+    seleccionarFila(resp: Responsable): void {
 
-    if (this.modo() !== 'ver') {
+    if (this.modo() === 'nuevo') {
       return;
     }
 
-    this.selectedResp.set(resp);
+    if (this.modo() === 'modificar') {
 
+      // Si ya se está editando esta fila, no hacer nada
+      if (this.selectedResp()?.id === resp.id) {
+        return;
+      }
+
+      this.selectedResp.set(resp);
+      this.cargarFormulario(resp);
+      this.enfocarNombre();
+      return;
+
+    }
+
+    this.selectedResp.set(resp);
     this.limpiarAlertas();
 
   }
@@ -358,38 +371,32 @@ export class OficinasResponsables implements OnInit {
   // MODIFICAR RESPONSABLE
   // ==========================================
 
-  onModificar(): void {
-
-    const sel = this.selectedResp();
-
-    if (!sel) {
-
-      this.mostrarDialogo(
-        'Primero debe seleccionar un responsable.'
-      );
-
-      return;
-
-    }
+    onModificar(): void {
 
     this.limpiarAlertas();
 
-    this.formCodOfic.set(
-      Number(
-        sel.codOfic ??
-        sel.oficina?.codOficina ??
-        this.selectedCodOfic()
-      )
-    );
-
-    this.formNomResp.set(sel.nomResp ?? '');
-    this.formCargo.set(sel.cargo ?? '');
-    this.formCi.set(sel.ci ?? '');
-    this.formCodExp.set(Number(sel.codExp ?? 5));
-    this.formObserv.set(sel.observ ?? '');
+    const sel = this.selectedResp();
 
     this.modo.set('modificar');
-    this.enfocarNombre();
+
+    if (sel) {
+      this.cargarFormulario(sel);
+      this.enfocarNombre();
+    }
+
+  }
+
+  private cargarFormulario(r: Responsable): void {
+
+    this.formCodOfic.set(
+      Number(r.codOfic ?? r.oficina?.codOficina ?? this.selectedCodOfic())
+    );
+
+    this.formNomResp.set(r.nomResp ?? '');
+    this.formCargo.set(r.cargo ?? '');
+    this.formCi.set(r.ci ?? '');
+    this.formCodExp.set(Number(r.codExp ?? 5));
+    this.formObserv.set(r.observ ?? '');
 
   }
 
@@ -444,14 +451,11 @@ export class OficinasResponsables implements OnInit {
       this.modo() === 'modificar' ? this.selectedResp()?.id : undefined;
     const codOfic = Number(this.formCodOfic());
 
-    const duplicado = this.responsables().some(
+        const duplicado = this.responsables().some(
       (r) =>
         r.id !== idActual &&
-        Number(r.codOfic ?? 0) === codOfic &&
-        (r.nomResp ?? '').trim().toUpperCase() === nombre &&
         (r.ci ?? '').trim().toUpperCase() === ci
     );
-
     if (duplicado) {
       this.mostrarDialogo('El responsable ya fue registrado.');
       return;
@@ -726,4 +730,6 @@ export class OficinasResponsables implements OnInit {
 
   }
 
+  
 }
+

@@ -984,3 +984,22 @@ select.cell-input {
   background: #8c8c8c;
   border: 1px solid #7a7a7a;
 }
+
+/* Bloquea el resto de la pantalla (ventana modal) */
+.modal-blocker {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  background: transparent;
+}
+
+.vsiaf-window {
+  z-index: 5001;
+}
+
+/* Barra para arrastrar la ventana */
+.window-top-label {
+  cursor: move;
+  user-select: none;
+  touch-action: none;
+}

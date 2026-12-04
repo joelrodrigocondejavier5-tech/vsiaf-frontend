@@ -1,0 +1,324 @@
+<!-- BLOQUEA EL RESTO DE LA PANTALLA MIENTRAS ESTA VENTANA ESTÁ ABIERTA -->
+<div class="modal-blocker"></div>
+
+<div class="af-window" appVentanaMovible barra=".af-titlebar" [arriba]="60">
+
+  <!-- BARRA PARA MOVER LA VENTANA -->
+  <div class="af-titlebar">ADMINISTRACION DE ACTIVOS FIJOS</div>
+
+  <!-- ENCABEZADO AZUL -->
+  <div class="af-header">
+    <div class="af-unit">
+      <strong>UNIDAD: {{ unidadCodigo }}</strong>
+      <span>{{ unidadDescripcion }}</span>
+    </div>
+    <div class="af-title">ACTIVOS FIJOS</div>
+  </div>
+
+  <div class="af-body">
+
+    <!-- ================= ZONA IZQUIERDA ================= -->
+    <div class="af-main">
+
+      <!-- CÓDIGOS E INCORPORACIÓN -->
+      <section class="af-panel">
+
+        <div class="af-row">
+          <label class="af-label w-lab">CODIGO:</label>
+          <input class="af-input af-code" type="text" maxlength="15"
+            [disabled]="soloLectura()"
+            [ngModel]="form().codigo"
+            (ngModelChange)="set('codigo', $event)" />
+
+          <span class="af-grow"></span>
+
+          <label class="af-label">INCORPORACION:</label>
+          <input class="af-input af-n2" type="number" [disabled]="soloLectura()"
+            [ngModel]="form().incDia" (ngModelChange)="setNum('incDia', $event)" />
+          <input class="af-input af-n2" type="number" [disabled]="soloLectura()"
+            [ngModel]="form().incMes" (ngModelChange)="setNum('incMes', $event)" />
+          <input class="af-input af-n4" type="number" [disabled]="soloLectura()"
+            [ngModel]="form().incAnio" (ngModelChange)="setNum('incAnio', $event)" />
+
+          <label class="af-label">INDICE UFV:</label>
+          <input class="af-input af-calc af-n6" type="text" [value]="indiceUfv" disabled />
+        </div>
+
+        <div class="af-row">
+          <label class="af-label w-lab">CODIGO ADI:</label>
+          <input class="af-input af-code" type="text" maxlength="15"
+            [disabled]="soloLectura()"
+            [ngModel]="form().codigoAdi"
+            (ngModelChange)="set('codigoAdi', $event)" />
+        </div>
+
+      </section>
+
+      <!-- DATOS DEL ACTIVO -->
+      <section class="af-panel">
+
+        <div class="af-row">
+          <label class="af-label w-lab">DESCRIPCION:</label>
+          <input class="af-input af-fill" type="text" maxlength="60"
+            [disabled]="soloLectura()"
+            [ngModel]="form().descripcion"
+            (ngModelChange)="set('descripcion', $event)" />
+        </div>
+
+        <div class="af-row">
+          <label class="af-label w-lab">GRUPO:</label>
+          <select class="af-input af-wide" [disabled]="soloLectura()"
+            [ngModel]="form().grupo" (ngModelChange)="set('grupo', $event)">
+            <option value=""></option>
+            @for (g of grupos; track g) {
+              <option [value]="g">{{ g }}</option>
+            }
+          </select>
+
+          <span class="af-grow"></span>
+
+          <label class="af-check">
+            <input type="checkbox" [disabled]="soloLectura()"
+              [ngModel]="form().depreciar" (ngModelChange)="set('depreciar', $event)" />
+            DEPRECIAR
+          </label>
+          <label class="af-check">
+            <input type="checkbox" [disabled]="soloLectura()"
+              [ngModel]="form().actualizar" (ngModelChange)="set('actualizar', $event)" />
+            ACTUALIZAR
+          </label>
+        </div>
+
+        <div class="af-row">
+          <label class="af-label w-lab">AUXILIAR:</label>
+          <select class="af-input af-wide" [disabled]="soloLectura()"
+            [ngModel]="form().auxiliar" (ngModelChange)="set('auxiliar', $event)">
+            <option value=""></option>
+            @for (a of auxiliares; track a) {
+              <option [value]="a">{{ a }}</option>
+            }
+          </select>
+
+          <span class="af-grow"></span>
+
+          <div class="af-estado" [class.aprobado]="form().estado === 'APROBADO'">
+            {{ form().estado }}
+          </div>
+        </div>
+
+        <!-- RELACIÓN CON TU API: OFICINAS -->
+        <div class="af-row">
+          <label class="af-label w-lab">OFICINA:</label>
+          <select class="af-input af-wide" [disabled]="soloLectura()"
+            [ngModel]="form().codOfic" (ngModelChange)="elegirOficina($event)">
+            <option [ngValue]="null"></option>
+            @for (o of oficinas(); track o.id) {
+              <option [ngValue]="+o.codOficina">{{ o.nombreOficina }}</option>
+            }
+          </select>
+        </div>
+
+        <!-- RELACIÓN CON TU API: RESPONSABLES DE ESA OFICINA -->
+        <div class="af-row">
+          <label class="af-label w-lab">RESPONSABLE:</label>
+          <select class="af-input af-wide" [disabled]="soloLectura()"
+            [ngModel]="form().idResp" (ngModelChange)="elegirResponsable($event)">
+            <option [ngValue]="null"></option>
+            @for (r of responsablesOficina(); track r.id) {
+              <option [ngValue]="r.id">{{ r.nomResp }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="af-row">
+          <label class="af-label w-lab">CARGO:</label>
+          <input class="af-input af-fill af-calc" type="text" [value]="form().cargo" disabled />
+        </div>
+
+        <div class="af-row">
+          <label class="af-label w-lab">ESTADO ACTIVO:</label>
+          <select class="af-input af-wide" [disabled]="soloLectura()"
+            [ngModel]="form().estadoActivo" (ngModelChange)="set('estadoActivo', $event)">
+            @for (e of estadosActivo; track e) {
+              <option [value]="e">{{ e }}</option>
+            }
+          </select>
+
+          <span class="af-grow"></span>
+
+          <label class="af-label">ID BIEN:</label>
+          <input class="af-input af-n8" type="text" maxlength="10" [disabled]="soloLectura()"
+            [ngModel]="form().idBien" (ngModelChange)="set('idBien', $event)" />
+        </div>
+
+        <div class="af-row af-row-top">
+          <label class="af-label w-lab">OBSERVACIONES:</label>
+          <textarea class="af-input af-area" [disabled]="soloLectura()"
+            [ngModel]="form().observaciones"
+            (ngModelChange)="set('observaciones', $event)"></textarea>
+
+          <span class="af-grow"></span>
+
+          <div class="af-col">
+            <div class="af-row">
+              <label class="af-label">ORG.FINANCIADOR:</label>
+              <select class="af-input af-n8" [disabled]="soloLectura()"
+                [ngModel]="form().orgFinanciador" (ngModelChange)="set('orgFinanciador', $event)">
+                <option value=""></option>
+                @for (f of financiadores; track f) {
+                  <option [value]="f">{{ f }}</option>
+                }
+              </select>
+            </div>
+            <div class="af-row">
+              <label class="af-label">NRO CONVENIO:</label>
+              <input class="af-input af-n8" type="text" maxlength="12" [disabled]="soloLectura()"
+                [ngModel]="form().nroConvenio" (ngModelChange)="set('nroConvenio', $event)" />
+            </div>
+          </div>
+        </div>
+
+        <div class="af-row af-money">
+          <div class="af-field">
+            <label class="af-label">COSTO INICIAL</label>
+            <input class="af-input af-num" type="number" step="0.01" [disabled]="soloLectura()"
+              [ngModel]="form().costoInicial" (ngModelChange)="setNum('costoInicial', $event)" />
+          </div>
+          <div class="af-field">
+            <label class="af-label">DEP.ACU.INICIAL</label>
+            <input class="af-input af-num" type="number" step="0.01" [disabled]="soloLectura()"
+              [ngModel]="form().depAcuInicial" (ngModelChange)="setNum('depAcuInicial', $event)" />
+          </div>
+          <div class="af-field">
+            <label class="af-label">FACTOR ACTUAL</label>
+            <input class="af-input af-num" type="number" step="0.000001" [disabled]="soloLectura()"
+              [ngModel]="form().factorActual" (ngModelChange)="setNum('factorActual', $event)" />
+          </div>
+          <div class="af-field">
+            <label class="af-label">VALOR ACTUAL:</label>
+            <input class="af-input af-num af-calc" type="text" [value]="valorActual().toFixed(2)" disabled />
+          </div>
+        </div>
+
+      </section>
+
+      <!-- DEPRECIACIÓN -->
+      <section class="af-panel">
+
+        <div class="af-row af-money">
+          <div class="af-field">
+            <label class="af-label">VIDA (años)</label>
+            <input class="af-input af-num" type="number" [disabled]="soloLectura()"
+              [ngModel]="form().vida" (ngModelChange)="setNum('vida', $event)" />
+          </div>
+          <div class="af-field">
+            <label class="af-label">% DEPRECIA.</label>
+            <input class="af-input af-num af-calc" type="text" [value]="porcDeprecia().toFixed(2)" disabled />
+          </div>
+          <div class="af-field">
+            <label class="af-label">DEP.GESTION</label>
+            <input class="af-input af-num af-calc" type="text" [value]="depGestion().toFixed(2)" disabled />
+          </div>
+          <div class="af-field">
+            <label class="af-label">DEP.ACUMULADA:</label>
+            <input class="af-input af-num af-calc" type="text" [value]="depAcumulada().toFixed(2)" disabled />
+          </div>
+          <div class="af-field">
+            <label class="af-label">VALOR NETO:</label>
+            <input class="af-input af-num af-calc" type="text" [value]="valorNeto().toFixed(2)" disabled />
+          </div>
+        </div>
+
+        <div class="af-row af-calculados">
+          <strong class="af-label">CALCULADOS A:</strong>
+          <label class="af-label">DIA</label>
+          <input class="af-input af-calc af-n2" type="text" [value]="calcDia()" disabled />
+          <label class="af-label">MES</label>
+          <input class="af-input af-calc af-n2" type="text" [value]="calcMes()" disabled />
+          <input class="af-input af-calc af-n8" type="text" [value]="nombreMes()" disabled />
+          <label class="af-label">AÑO</label>
+          <input class="af-input af-calc af-n4" type="text" [value]="calcAnio()" disabled />
+          <label class="af-label">UFV:</label>
+          <input class="af-input af-calc af-n6" type="text" [value]="indiceUfv" disabled />
+          <button type="button" class="af-btn af-hoy" (click)="hoy()">Hoy</button>
+        </div>
+
+      </section>
+
+      <!-- NAVEGACIÓN + APROBAR -->
+      <div class="af-nav">
+        <div class="af-nav-btns">
+          <button type="button" class="af-btn" [disabled]="!hayRegistro() || !soloLectura()" (click)="primero()">Primero</button>
+          <button type="button" class="af-btn" [disabled]="!hayRegistro() || !soloLectura()" (click)="anterior()">Anterior</button>
+          <button type="button" class="af-btn" [disabled]="!hayRegistro() || !soloLectura()" (click)="siguiente()">Siguiente</button>
+          <button type="button" class="af-btn" [disabled]="!hayRegistro() || !soloLectura()" (click)="ultimo()">Ultimo</button>
+        </div>
+        <button type="button" class="af-btn af-aprobar"
+          [disabled]="!hayRegistro() || !soloLectura() || form().estado === 'APROBADO'"
+          (click)="aprobar()">Aprobar</button>
+      </div>
+
+    </div>
+
+    <!-- ================= BOTONES DE LA DERECHA ================= -->
+    <aside class="af-side">
+
+      <button type="button" class="af-sbtn" [disabled]="soloLectura()" (click)="guardar()">
+        <span class="ico">💾</span>Guardar
+      </button>
+      <button type="button" class="af-sbtn" [disabled]="!hayRegistro() || !soloLectura()" (click)="modificar()">
+        <span class="ico">✎</span>Modificar
+      </button>
+      <button type="button" class="af-sbtn" [disabled]="!hayRegistro() || !soloLectura()" (click)="duplicar()">
+        <span class="ico">⧉</span>Duplicar
+      </button>
+      <button type="button" class="af-sbtn" [disabled]="!hayRegistro() || !soloLectura()" (click)="transferir()">
+        <span class="ico">⇄</span>Transferir
+      </button>
+      <button type="button" class="af-sbtn" [disabled]="!soloLectura()" (click)="buscar()">
+        <span class="ico">🔍</span>Buscar
+      </button>
+      <button type="button" class="af-sbtn" [disabled]="!hayRegistro() || !soloLectura()" (click)="eliminar()">
+        <span class="ico">🗑</span>Eliminar
+      </button>
+      <button type="button" class="af-sbtn" [disabled]="soloLectura()" (click)="cancelar()">
+        <span class="ico">✖</span>Cancel
+      </button>
+
+      <button type="button" class="af-salir" (click)="salir()">
+        <span class="ico">▮</span>Salir
+      </button>
+
+    </aside>
+
+  </div>
+
+  <!-- VENTANITAS DE AVISO / CONFIRMACIÓN -->
+  @if (dialogo(); as d) {
+    <div class="af-dialog-overlay">
+      <div class="af-dialog">
+
+        <div class="af-dialog-bar">
+          <span>VSIAF</span>
+          <span class="af-dialog-x" (click)="cancelarDialogo()">✕</span>
+        </div>
+
+        <div class="af-dialog-content">
+          <div class="af-dialog-icon" [class.info]="d.tipo === 'info'" [class.ask]="d.tipo === 'confirm'">
+            {{ d.tipo === 'error' ? '✕' : d.tipo === 'confirm' ? '?' : 'i' }}
+          </div>
+          <span>{{ d.mensaje }}</span>
+        </div>
+
+        <div class="af-dialog-footer">
+          <button type="button" class="af-dialog-btn" (click)="aceptarDialogo()">Aceptar</button>
+          @if (d.tipo === 'confirm') {
+            <button type="button" class="af-dialog-btn" (click)="cancelarDialogo()">Cancelar</button>
+          }
+        </div>
+
+      </div>
+    </div>
+  }
+
+</div>
